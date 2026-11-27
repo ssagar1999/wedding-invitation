@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { wedding } from './config/wedding.js';
 import { GoldDefs, Mandala } from './ornaments/Ornaments.jsx';
 import GoldDust from './components/GoldDust.jsx';
+import Petals from './components/Petals.jsx';
+import Toran from './ornaments/Toran.jsx';
 import Opening from './components/Opening.jsx';
 import InvitationCard from './components/InvitationCard.jsx';
 import PhotoArch from './components/PhotoArch.jsx';
@@ -30,6 +32,7 @@ export default function App() {
         <Mandala className="side-mandala right" />
       </div>
       <GoldDust />
+      <Petals />
 
       <motion.main
         className="main"
@@ -38,6 +41,7 @@ export default function App() {
         transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1], delay: stage === 'opening' ? 0.6 : 0 }}
         aria-hidden={stage === 'closed'}
       >
+        <Toran swags={4} className="toran-main" />
         <InvitationCard wedding={wedding} />
 
         {wedding.photos?.portrait && (
@@ -74,7 +78,7 @@ export default function App() {
       </motion.main>
 
       {stage !== 'open' && (
-        <Opening wedding={wedding} opening={stage === 'opening'} onOpen={() => { window.dispatchEvent(new Event('ls-music-play')); setStage('opening'); }} onDone={() => setStage('open')} />
+        <Opening wedding={wedding} opening={stage === 'opening'} onOpen={() => { window.dispatchEvent(new Event('ls-music-play')); setStage('opening'); setTimeout(() => window.dispatchEvent(new Event('ls-petal-burst')), 700); }} onDone={() => setStage('open')} />
       )}
 
       {wedding.music && <MusicToggle src={wedding.music.src} startAt={wedding.music.startAt} show={stage !== 'closed'} />}

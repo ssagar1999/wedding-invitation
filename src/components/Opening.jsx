@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Arch, Divider, Mandala } from '../ornaments/Ornaments.jsx';
 import GaneshaSeated from '../ornaments/GaneshaSeated.jsx';
+import Toran from '../ornaments/Toran.jsx';
 import { MONTHS } from '../lib/calendar.js';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -34,6 +35,11 @@ export default function Opening({ wedding, opening, onOpen, onDone }) {
         </motion.div>
       ))}
 
+      <motion.div className="toran-wrap" initial={{ y: -90, opacity: 0 }}
+        animate={opening ? { y: -90, opacity: 0, transition: { duration: 0.8, ease } } : { y: 0, opacity: 1, transition: { duration: 1.4, ease, delay: 0.3 } }}>
+        <Toran swags={4} />
+      </motion.div>
+
       <motion.div
         className="opening-stage"
         initial="hidden"
@@ -46,7 +52,7 @@ export default function Opening({ wedding, opening, onOpen, onDone }) {
         </div>
 
         <div className="opening-content">
-          <motion.div variants={item} className="opening-ganesha"><GaneshaSeated size={104} /></motion.div>
+          <motion.div variants={item} className="opening-ganesha"><span className="halo-rays" aria-hidden="true" /><GaneshaSeated size={104} /></motion.div>
           <motion.p variants={item} className="eyebrow">With the blessings of the Almighty</motion.p>
           <motion.p variants={item} className="script opening-script">Two hearts, one beautiful journey…</motion.p>
           <motion.div variants={item}><Divider /></motion.div>
