@@ -19,12 +19,14 @@ export const wedding = {
     shloka: ['वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।', 'निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥'],
     blessingsIntro: 'With the heavenly blessings of',
     blessings: [
-      'Late Smt. Sarla Devi & Late Shri Damodar Lal Bhargava',
-      'Late Smt. Kusum & Late Dr. Ramakant Bhargava',
+      // each elder couple is [first line, second line]
+      ['Late Smt. Sarla Devi &', 'Late Shri Damodar Lal Bhargava'],
+      ['Late Smt. Kusum &', 'Late Shri Dr. Ramakant Bhargava'],
     ],
     host: 'Dr. Meenakshi Bhargava',
+    hostSub: 'w/o Late Shri Nirbhaya Kumar Bhargava',
     hostLine: ['requests the honor of your presence', 'at the wedding of her beloved daughter'],
-    brideParents: ['daughter of Dr. Meenakshi Bhargava', 'and Late Shri Nirbhay Kumar Bhargava'],
+    brideParents: [],
     groomParents: ['son of Smt. Sudesh Sagar', 'and Shri Praveen Sagar'],
     dateLine: '15th & 16th February 2027',
   },
@@ -36,11 +38,15 @@ export const wedding = {
       day: 15,
       title: 'Ring Ceremony',
       tagline: 'An evening of love, promises and beautiful beginnings.',
-      time: null,        // e.g. '7:00 PM onwards'
-      startTime: null,   // 24h 'HH:MM' for the calendar, e.g. '19:00'
-      durationHours: 4,
-      venue: 'World Square Mall',
-      address: 'Main Grand Trunk Road, Delhi',
+      // timings shown on the card, in order
+      schedule: [
+        { label: 'Time', value: '5:30 PM' },
+        { label: 'Dinner', value: '7:30 PM onwards' },
+      ],
+      startTime: '17:30', // 24h 'HH:MM' for the calendar
+      durationHours: 5,
+      venue: 'SK Premium Park, World Square Mall',
+      address: 'Main Grand Trunk Rd, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh',
       mapsUrl: null,     // optional exact Google Maps link; otherwise venue + address is searched
     },
     {
@@ -49,11 +55,14 @@ export const wedding = {
       day: 16,
       title: 'Wedding Ceremony',
       tagline: 'A celebration of love, traditions and a lifetime together.',
-      time: null,
-      startTime: null,
+      schedule: [
+        { label: 'Reception of Baraat', value: '5:00 PM' },
+        { label: 'Dinner', value: '7:30 PM onwards' },
+      ],
+      startTime: '17:00',
       durationHours: 6,
-      venue: 'World Square Mall',
-      address: 'Main Grand Trunk Road, Delhi',
+      venue: 'SK Premium Park, World Square Mall',
+      address: 'Main Grand Trunk Rd, Loni Industrial Area, Mohan Nagar, Sahibabad, Ghaziabad, Uttar Pradesh',
       mapsUrl: null,
     },
   ],
@@ -64,11 +73,6 @@ export const wedding = {
     garden: 'photos/couple-garden.jpg',
   },
 
-  // "Judi Jodi" — starts when the guest taps "Open Invitation"; the round button mutes it.
-  music: {
-    src: 'music.mp3',  // file in /public
-    startAt: 45,       // seconds — also where it loops back to
-  },
 
   share: {
     // Text sent with the WhatsApp share button (the page link is appended).
@@ -84,6 +88,7 @@ export const wedding = {
         couples: [
           ['Smt Usha', 'Shri V.K. Bhargava'],
           ['Dr Sunita', 'Dr P.K. Bhargava'],
+          ['Nagina', 'Rajeev Bhargava'],
           ['Smt Archana', 'Shri Vichitra Bhargava'],
           ['Smt Renu', 'Shri Sanjay Bhargava'],
           ['Priya', 'Sunny Bhargava'],
@@ -92,8 +97,9 @@ export const wedding = {
         ],
         others: [
           ['Pooja', 'Dr Harsh', 'Rajat', 'Sanchit', 'Sankalp'],
-          ['Ansh', 'Yuvi', 'Yashvi'],
+          ['Aayansh', 'Yuvaan', 'Yashvi'],
         ],
+        footer: '& all Behroj Family',
       },
       {
         title: 'Maternal Side',
@@ -106,6 +112,7 @@ export const wedding = {
         others: [],
       },
     ],
+    rsvp: { name: 'Adv. Hitanshu Bhargava', phones: ['9549132777', '9462602111'] },
   },
 
   closing: {

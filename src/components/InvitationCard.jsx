@@ -25,17 +25,18 @@ export default function InvitationCard({ wedding }) {
 
             <p className="eyebrow blessings-intro">{c.blessingsIntro}</p>
             <ul className="elders">
-              {c.blessings.map((b) => <li key={b}>{b}</li>)}
+              {c.blessings.map((b) => <li key={[].concat(b).join()}>{[].concat(b).map((l, i) => <span key={i}>{l}</span>)}</li>)}
             </ul>
 
             <Divider />
 
             <p className="host gold-text">{c.host}</p>
+            {c.hostSub && <p className="host-sub">{c.hostSub}</p>}
             <p className="host-line">{c.hostLine.map((l, i) => <span key={i}>{l}</span>)}</p>
 
             <div className="names" aria-label={`${wedding.bride} with ${wedding.groom}`}>
               <h2 className="name gold-text">{wedding.bride}</h2>
-              <p className="parents">{c.brideParents.map((l, i) => <span key={i}>{l}</span>)}</p>
+              {c.brideParents?.length > 0 && <p className="parents">{c.brideParents.map((l, i) => <span key={i}>{l}</span>)}</p>}
               <span className="amp script">with</span>
               <h2 className="name gold-text">{wedding.groom}</h2>
               <p className="parents">{c.groomParents.map((l, i) => <span key={i}>{l}</span>)}</p>

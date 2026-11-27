@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Arch, Diya, Divider, Mandala } from '../ornaments/Ornaments.jsx';
+import { Arch, Divider, Mandala } from '../ornaments/Ornaments.jsx';
+import GaneshaSeated from '../ornaments/GaneshaSeated.jsx';
 import { MONTHS } from '../lib/calendar.js';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -45,7 +46,7 @@ export default function Opening({ wedding, opening, onOpen, onDone }) {
         </div>
 
         <div className="opening-content">
-          <motion.div variants={item} className="opening-diya"><Diya size={66} /></motion.div>
+          <motion.div variants={item} className="opening-ganesha"><GaneshaSeated size={104} /></motion.div>
           <motion.p variants={item} className="eyebrow">With the blessings of the Almighty</motion.p>
           <motion.p variants={item} className="script opening-script">Two hearts, one beautiful journey…</motion.p>
           <motion.div variants={item}><Divider /></motion.div>

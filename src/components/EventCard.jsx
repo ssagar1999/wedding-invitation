@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Clock, MapPin, Landmark, Navigation, CalendarPlus } from 'lucide-react';
-import { AgniMotif, Corner, Divider, RingsMotif } from '../ornaments/Ornaments.jsx';
+import { Clock, MapPin, Landmark, Navigation, CalendarPlus, UtensilsCrossed } from 'lucide-react';
+import { Corner, Divider, RingsMotif } from '../ornaments/Ornaments.jsx';
+import Varmala from '../ornaments/Varmala.jsx';
 import { MONTHS, googleCalendarUrl, downloadICS, mapsUrl } from '../lib/calendar.js';
 import Reveal from './Reveal.jsx';
 
@@ -17,7 +18,7 @@ const Detail = ({ icon: Icon, label, value, tba }) => (
 export default function EventCard({ ev, wedding, variant, index }) {
   const [calOpen, setCalOpen] = useState(false);
   const maps = mapsUrl(ev);
-  const Motif = variant === 'ring' ? RingsMotif : AgniMotif;
+  const Motif = variant === 'ring' ? RingsMotif : Varmala;
 
   return (
     <Reveal className={`event-card ev-${variant}`} delay={index * 0.12}>
@@ -37,7 +38,11 @@ export default function EventCard({ ev, wedding, variant, index }) {
         <Divider />
 
         <div className="ev-details">
-          <Detail icon={Clock} label="Time" value={ev.time} tba="Time to be announced" />
+          {ev.schedule?.length
+            ? ev.schedule.map((s) => (
+                <Detail key={s.label} icon={/dinner/i.test(s.label) ? UtensilsCrossed : Clock} label={s.label} value={s.value} />
+              ))
+            : <Detail icon={Clock} label="Time" value={null} tba="Time to be announced" />}
           <Detail icon={Landmark} label="Venue" value={ev.venue} tba="Venue to be announced" />
           <Detail icon={MapPin} label="Address" value={ev.address} tba="Address to follow" />
         </div>

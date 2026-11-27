@@ -1,5 +1,6 @@
 import React from 'react';
 import { Corner, Divider, Lotus } from '../ornaments/Ornaments.jsx';
+import { Phone } from 'lucide-react';
 import Reveal from './Reveal.jsx';
 
 /* "With best compliments from" — family names on a framed panel, paternal & maternal sides. */
@@ -44,9 +45,23 @@ export default function Compliments({ wedding }) {
                       ))}
                     </div>
                   )}
+                  {side.footer && <p className="comp-footer script">{side.footer}</p>}
                 </div>
               ))}
             </div>
+
+            {c.rsvp && (
+              <div className="rsvp">
+                <Divider variant="lotus" />
+                <p className="rsvp-label">R · S · V · P</p>
+                <p className="rsvp-name gold-text">{c.rsvp.name}</p>
+                <div className="rsvp-phones">
+                  {c.rsvp.phones.map((ph) => (
+                    <a key={ph} className="btn-ghost sm" href={`tel:+91${ph}`}><Phone size={15} strokeWidth={1.4} /><span>{ph}</span></a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </Reveal>

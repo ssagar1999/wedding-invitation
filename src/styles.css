@@ -460,3 +460,19 @@ p, li { text-wrap: pretty; }
 .comp-others { color: var(--ink-3); }
 .comp-side-title { font-size: .8rem; }
 .elders li, .parents span, .host-line span { text-wrap: balance; }
+
+/* ---------- family-feedback revisions ---------- */
+.elders li { display: flex; flex-direction: column; }
+.elders li + li { margin-top: 6px; }
+.host { white-space: nowrap; font-size: min(1.5rem, 4.6vw); letter-spacing: .07em; }
+.host-sub { position: relative; font-style: italic; font-weight: 500; font-size: clamp(.98rem, 4.2vw, 1.1rem); color: var(--ink-3); margin: 2px 0 8px; }
+.opening-ganesha { display: flex; justify-content: center; margin-bottom: 2px; filter: drop-shadow(0 0 18px rgba(255, 190, 90, .45)); }
+@media (max-height: 700px) { .opening-ganesha svg { width: 78px; height: auto; } }
+.ev-wedding .ev-motif { width: 150px; }
+.comp-footer { margin-top: 10px; font-size: clamp(1.5rem, 6.4vw, 1.9rem); color: #f1cdb9; }
+.rsvp { position: relative; margin-top: 30px; }
+.rsvp-label { margin-top: 8px; font-family: var(--f-display); font-size: .78rem; letter-spacing: .4em; color: var(--champagne); padding-left: .4em; }
+.rsvp-name { font-family: var(--f-display); font-weight: 500; font-size: clamp(1.1rem, 5vw, 1.4rem); letter-spacing: .08em; margin-top: 6px; }
+.rsvp-phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.rsvp-phones a { letter-spacing: .12em; }
+.music { display: none; }
