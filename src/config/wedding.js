@@ -74,6 +74,13 @@ export const wedding = {
   },
 
 
+  // "Judi Jodi" — starts when the guest taps "Open Invitation", plays once (no repeat).
+  // The round button pauses/plays it. Set music: null to remove the song.
+  music: {
+    src: 'music.mp3',  // file in /public
+    startAt: 45,       // seconds
+  },
+
   share: {
     // Text sent with the WhatsApp share button (the page link is appended).
     message: "You're invited! 💍 Lakshita & Shubham — Ring Ceremony on 15 February and Wedding on 16 February. Open the invitation:",

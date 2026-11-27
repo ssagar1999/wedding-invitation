@@ -475,4 +475,3 @@ p, li { text-wrap: pretty; }
 .rsvp-name { font-family: var(--f-display); font-weight: 500; font-size: clamp(1.1rem, 5vw, 1.4rem); letter-spacing: .08em; margin-top: 6px; }
 .rsvp-phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
 .rsvp-phones a { letter-spacing: .12em; }
-.music { display: none; }

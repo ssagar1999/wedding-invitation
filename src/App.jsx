@@ -10,6 +10,7 @@ import Countdown from './components/Countdown.jsx';
 import EventCard from './components/EventCard.jsx';
 import Closing from './components/Closing.jsx';
 import Compliments from './components/Compliments.jsx';
+import MusicToggle from './components/MusicToggle.jsx';
 import Reveal from './components/Reveal.jsx';
 import Games from './games/Games.jsx';
 
@@ -73,8 +74,10 @@ export default function App() {
       </motion.main>
 
       {stage !== 'open' && (
-        <Opening wedding={wedding} opening={stage === 'opening'} onOpen={() => setStage('opening')} onDone={() => setStage('open')} />
+        <Opening wedding={wedding} opening={stage === 'opening'} onOpen={() => { window.dispatchEvent(new Event('ls-music-play')); setStage('opening'); }} onDone={() => setStage('open')} />
       )}
+
+      {wedding.music && <MusicToggle src={wedding.music.src} startAt={wedding.music.startAt} show={stage !== 'closed'} />}
     </>
   );
 }
