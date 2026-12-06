@@ -20,14 +20,14 @@ export const wedding = {
     blessingsIntro: 'With the heavenly blessings of',
     blessings: [
       // each elder couple is [first line, second line] or { lines, place } for a small place line underneath
-      { lines: ['Late Smt. Sarla Devi &', 'Late Shri Damodar Lal Bhargava'], place: 'Behroj (Alwar)' },
-      ['Late Smt. Kusum &', 'Late Shri Dr. Ramakant Bhargava'],
+      { lines: ['Late Mrs. Sarla Devi &', 'Late Mr. Damodar Lal Bhargava'], place: 'Behroj (Alwar)' },
+      ['Late Mrs. Kusum &', 'Late Dr. Ramakant Bhargava'],
     ],
     host: 'Dr. Meenakshi Bhargava',
     hostSub: 'w/o Late Nirbhaya Kumar Bhargava',
     hostLine: ['requests the honor of your presence', 'at the wedding of her beloved daughter'],
     brideParents: [],
-    groomParents: ['son of Smt. Sudesh Sagar', 'and Shri Praveen Sagar'],
+    groomParents: ['son of Mrs. Sudesh Sagar', 'and Mr. Praveen Sagar'],
     dateLine: '15th & 16th February 2027',
   },
 
@@ -95,11 +95,11 @@ export const wedding = {
       {
         title: 'Paternal Side',
         couples: [
-          ['Smt Usha', 'Shri V.K. Bhargava'],
+          ['Mrs Usha', 'Mr V.K. Bhargava'],
           ['Dr Sunita', 'Dr P.K. Bhargava'],
           ['Nagina', 'Rajeev Bhargava'],
-          ['Smt Archana', 'Shri Vichitra Bhargava'],
-          ['Smt Renu', 'Shri Sanjay Bhargava'],
+          ['Mrs Archana', 'Mr Vichitra Bhargava'],
+          ['Mrs Renu', 'Mr Sanjay Bhargava'],
           ['Priya', 'Sunny Bhargava'],
           ['Anshika', 'Piyush Bhargava'],
           ['Neha', 'Gaurav Bhargava'],
@@ -114,9 +114,9 @@ export const wedding = {
         title: 'Maternal Side',
         couples: [
           ['Dr Sangeeta', 'Dr Suresh Bhargava'],
-          ['Smt Priti', 'Shri Pankaj Bhargava'],
-          ['Smt Nupur', 'Shri Raghav Bhargava'],
-          ['Smt Kanchan', 'Raghu Devarakonda'],
+          ['Mrs Priti', 'Mr Pankaj Bhargava'],
+          ['Mrs Nupur', 'Mr Raghav Bhargava'],
+          ['Mrs Kanchan', 'Raghu Devarakonda'],
         ],
         others: [],
       },
