@@ -24,7 +24,7 @@ export const wedding = {
       ['Late Smt. Kusum &', 'Late Shri Dr. Ramakant Bhargava'],
     ],
     host: 'Dr. Meenakshi Bhargava',
-    hostSub: 'w/o Late Shri Nirbhaya Kumar Bhargava',
+    hostSub: 'w/o Late Nirbhaya Kumar Bhargava',
     hostLine: ['requests the honor of your presence', 'at the wedding of her beloved daughter'],
     brideParents: [],
     groomParents: ['son of Smt. Sudesh Sagar', 'and Shri Praveen Sagar'],

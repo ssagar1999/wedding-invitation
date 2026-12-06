@@ -39,7 +39,7 @@ export default function InvitationCard({ wedding }) {
             <Divider />
 
             <p className="host gold-text">{c.host}</p>
-            {c.hostSub && <p className="host-sub gold-text">{c.hostSub}</p>}
+            {c.hostSub && <p className="host host-sub gold-text">{c.hostSub}</p>}
             <p className="host-line">{c.hostLine.map((l, i) => <span key={i}>{l}</span>)}</p>
 
             <div className="names" aria-label={`${wedding.bride} with ${wedding.groom}`}>
