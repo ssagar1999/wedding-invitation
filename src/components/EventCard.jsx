@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Clock, MapPin, Landmark, Navigation, CalendarPlus, UtensilsCrossed } from 'lucide-react';
+import { Clock, MapPin, Landmark, Navigation, CalendarPlus, UtensilsCrossed, Flame, Heart } from 'lucide-react';
+
+const scheduleIcon = (label) =>
+  /dinner/i.test(label) ? UtensilsCrossed : /panigrahan|pheras?/i.test(label) ? Flame : /doli|vidaai/i.test(label) ? Heart : Clock;
 import { Corner, Divider, RingsMotif } from '../ornaments/Ornaments.jsx';
 import Varmala from '../ornaments/Varmala.jsx';
 import { MONTHS, googleCalendarUrl, downloadICS, mapsUrl } from '../lib/calendar.js';
@@ -40,7 +43,7 @@ export default function EventCard({ ev, wedding, variant, index }) {
         <div className="ev-details">
           {ev.schedule?.length
             ? ev.schedule.map((s) => (
-                <Detail key={s.label} icon={/dinner/i.test(s.label) ? UtensilsCrossed : Clock} label={s.label} value={s.value} />
+                <Detail key={s.label} icon={scheduleIcon(s.label)} label={s.label} value={s.value} />
               ))
             : <Detail icon={Clock} label="Time" value={null} tba="Time to be announced" />}
           <Detail icon={Landmark} label="Venue" value={ev.venue} tba="Venue to be announced" />

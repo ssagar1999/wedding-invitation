@@ -25,13 +25,21 @@ export default function InvitationCard({ wedding }) {
 
             <p className="eyebrow blessings-intro">{c.blessingsIntro}</p>
             <ul className="elders">
-              {c.blessings.map((b) => <li key={[].concat(b).join()}>{[].concat(b).map((l, i) => <span key={i}>{l}</span>)}</li>)}
+              {c.blessings.map((b) => {
+                const lines = Array.isArray(b) ? b : b.lines || [b];
+                return (
+                  <li key={lines.join()}>
+                    {lines.map((l, i) => <span key={i}>{l}</span>)}
+                    {b.place && <small className="elder-place">{b.place}</small>}
+                  </li>
+                );
+              })}
             </ul>
 
             <Divider />
 
             <p className="host gold-text">{c.host}</p>
-            {c.hostSub && <p className="host-sub">{c.hostSub}</p>}
+            {c.hostSub && <p className="host-sub gold-text">{c.hostSub}</p>}
             <p className="host-line">{c.hostLine.map((l, i) => <span key={i}>{l}</span>)}</p>
 
             <div className="names" aria-label={`${wedding.bride} with ${wedding.groom}`}>
@@ -45,7 +53,7 @@ export default function InvitationCard({ wedding }) {
             <Divider variant="lotus" />
 
             <p className="date-line">{c.dateLine}</p>
-            <p className="date-sub">{wedding.events.map((e) => e.title).join(' & ')}</p>
+            <p className="date-sub">{wedding.events.map((e, i) => <span key={e.id}>{i > 0 && <span className="date-sub-amp">&amp; </span>}{e.title}</span>)}</p>
           </div>
         </div>
       </Reveal>

@@ -19,8 +19,8 @@ export const wedding = {
     shloka: ['वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।', 'निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥'],
     blessingsIntro: 'With the heavenly blessings of',
     blessings: [
-      // each elder couple is [first line, second line]
-      ['Late Smt. Sarla Devi &', 'Late Shri Damodar Lal Bhargava'],
+      // each elder couple is [first line, second line] or { lines, place } for a small place line underneath
+      { lines: ['Late Smt. Sarla Devi &', 'Late Shri Damodar Lal Bhargava'], place: 'Behroj (Alwar)' },
       ['Late Smt. Kusum &', 'Late Shri Dr. Ramakant Bhargava'],
     ],
     host: 'Dr. Meenakshi Bhargava',
@@ -36,12 +36,12 @@ export const wedding = {
       id: 'ring',
       month: 2,          // February
       day: 15,
-      title: 'Ring Ceremony',
+      title: 'Ring Ceremony & God Bharai',
       tagline: 'An evening of love, promises and beautiful beginnings.',
       // timings shown on the card, in order
       schedule: [
         { label: 'Time', value: '5:30 PM' },
-        { label: 'Dinner', value: '7:30 PM onwards' },
+        { label: 'Dinner', value: '8:00 PM onwards' },
       ],
       startTime: '17:30', // 24h 'HH:MM' for the calendar
       durationHours: 5,
@@ -57,7 +57,9 @@ export const wedding = {
       tagline: 'A celebration of love, traditions and a lifetime together.',
       schedule: [
         { label: 'Reception of Baraat', value: '5:00 PM' },
-        { label: 'Dinner', value: '7:30 PM onwards' },
+        { label: 'Panigrahan Sanskar', value: 'Godhuli Bela' },
+        { label: 'Dinner', value: '8:00 PM onwards' },
+        { label: 'Doli', value: '10:00 – 11:00 PM' },
       ],
       startTime: '17:00',
       durationHours: 6,
@@ -83,7 +85,7 @@ export const wedding = {
 
   share: {
     // Text sent with the WhatsApp share button (the page link is appended).
-    message: "You're invited! 💍 Lakshita & Shubham — Ring Ceremony on 15 February and Wedding on 16 February. Open the invitation:",
+    message: "You're invited! 💍 Lakshita & Shubham — Ring Ceremony & God Bharai on 15 February and Wedding on 16 February. Open the invitation:",
   },
 
   // "With best compliments from" — each couple is [first name, second name].
