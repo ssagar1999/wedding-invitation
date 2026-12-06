@@ -97,10 +97,10 @@ export const wedding = {
         couples: [
           ['Mrs Usha', 'Mr V.K. Bhargava'],
           ['Dr Sunita', 'Dr P.K. Bhargava'],
-          ['Nagina', 'Rajeev Bhargava'],
+          ['Mrs Nagina', 'Mr Rajeev Bhargava'],
           ['Mrs Archana', 'Mr Vichitra Bhargava'],
           ['Mrs Renu', 'Mr Sanjay Bhargava'],
-          ['Priya', 'Sunny Bhargava'],
+          ['Priyanka', 'Sunny Bhargava'],
           ['Anshika', 'Piyush Bhargava'],
           ['Neha', 'Gaurav Bhargava'],
         ],
