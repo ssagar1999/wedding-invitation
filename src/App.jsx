@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { wedding } from './config/wedding.js';
 import { GoldDefs, Mandala } from './ornaments/Ornaments.jsx';
 import GoldDust from './components/GoldDust.jsx';
@@ -13,11 +13,14 @@ import EventCard from './components/EventCard.jsx';
 import Closing from './components/Closing.jsx';
 import Compliments from './components/Compliments.jsx';
 import MusicToggle from './components/MusicToggle.jsx';
+import ThemePicker from './components/ThemePicker.jsx';
 import Reveal from './components/Reveal.jsx';
 import Games from './games/Games.jsx';
 
 export default function App() {
   const [stage, setStage] = useState('closed'); // closed → opening → open
+  const { scrollYProgress } = useScroll();
+  const thread = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
   useEffect(() => {
     document.documentElement.classList.toggle('locked', stage !== 'open');
@@ -81,6 +84,8 @@ export default function App() {
         <Opening wedding={wedding} opening={stage === 'opening'} onOpen={() => { window.dispatchEvent(new Event('ls-music-play')); setStage('opening'); setTimeout(() => window.dispatchEvent(new Event('ls-petal-burst')), 700); }} onDone={() => setStage('open')} />
       )}
 
+      {stage === 'open' && <motion.div className="scroll-thread" style={{ scaleX: thread }} aria-hidden="true" />}
+      <ThemePicker show={stage !== 'closed'} />
       {wedding.music && <MusicToggle src={wedding.music.src} startAt={wedding.music.startAt} show={stage !== 'closed'} />}
     </>
   );

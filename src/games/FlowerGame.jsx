@@ -42,7 +42,7 @@ export default function FlowerGame() {
       ctx.restore();
     };
     const bg = () => {
-      const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3a0a16'); g.addColorStop(1, '#16040a');
+      const g = ctx.createLinearGradient(0, 0, 0, H); const cs = getComputedStyle(document.documentElement); g.addColorStop(0, cs.getPropertyValue('--bg-3').trim() || '#3a0a16'); g.addColorStop(1, cs.getPropertyValue('--bg-0').trim() || '#16040a');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = 'rgba(201,164,92,.16)'; ctx.lineWidth = 1;
       for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.arc(W / 2, H * 0.42, i * 56, 0, 7); ctx.stroke(); }

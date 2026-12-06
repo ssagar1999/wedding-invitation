@@ -16,6 +16,10 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // apply the guest's saved colour theme before first paint (no flash)
+      try { var t = localStorage.getItem('ls_theme'); if (t && t !== 'maroon') document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

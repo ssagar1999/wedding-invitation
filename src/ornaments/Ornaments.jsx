@@ -176,7 +176,7 @@ export function OmMedallion({ className = '', size = 96 }) {
       <circle r="56" fill="none" stroke={G} strokeWidth="1" />
       <circle r="51" fill="none" stroke={G} strokeWidth=".5" strokeDasharray="1 3" />
       {ring(16, (a, i) => <path key={i} d={petal(38, 50, 5)} transform={`rotate(${a})`} fill="none" stroke={G} strokeWidth=".8" />)}
-      <circle r="35" fill="#3a0a16" stroke={G} strokeWidth="1.2" />
+      <circle r="35" style={{ fill: 'var(--bg-3)' }} stroke={G} strokeWidth="1.2" />
       <text y="13" textAnchor="middle" fontSize="40" fill={G} style={{ fontFamily: '"Noto Sans Devanagari","Kohinoor Devanagari","Mangal",serif' }}>ॐ</text>
     </svg>
   );
@@ -252,7 +252,7 @@ export function Vine({ className = '', width = 300 }) {
       {els}
       <g transform="translate(150 20)">
         {ring(6, (a, i) => <path key={i} d={petal(3, 13, 5)} transform={`rotate(${a})`} fill={G} />)}
-        <circle r="3.2" fill="#3a0a16" stroke={G} strokeWidth="1" />
+        <circle r="3.2" style={{ fill: 'var(--bg-3)' }} stroke={G} strokeWidth="1" />
       </g>
     </svg>
   );

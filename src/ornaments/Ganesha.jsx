@@ -13,7 +13,7 @@ export default function Ganesha({ size = 104, className = '' }) {
       {Array.from({ length: 20 }, (_, i) => (
         <path key={i} transform={`rotate(${i * 18})`} d="M0 -50C4 -53 4 -57 0 -60C-4 -57 -4 -53 0 -50Z" fill={G} opacity=".75" />
       ))}
-      <circle r="48" fill={INK} stroke={G} strokeWidth="1.3" />
+      <circle r="48" style={{ fill: 'var(--bg-3)' }} stroke={G} strokeWidth="1.3" />
       <circle r="45" fill="url(#g-glow)" opacity=".55" />
 
       <g transform="translate(0 2)">
