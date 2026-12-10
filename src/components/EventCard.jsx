@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Clock, MapPin, Landmark, Navigation, CalendarPlus, UtensilsCrossed, Flame, Heart } from 'lucide-react';
 
 const scheduleIcon = (label) =>
@@ -20,8 +20,21 @@ const Detail = ({ icon: Icon, label, value, tba }) => (
 
 export default function EventCard({ ev, wedding, variant, index }) {
   const [calOpen, setCalOpen] = useState(false);
+  const calRef = useRef(null);
   const maps = mapsUrl(ev);
   const Motif = variant === 'ring' ? RingsMotif : Varmala;
+
+  useEffect(() => {
+    if (!calOpen) return;
+    const close = (e) => { if (!calRef.current?.contains(e.target)) setCalOpen(false); };
+    const esc = (e) => e.key === 'Escape' && setCalOpen(false);
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', esc);
+    };
+  }, [calOpen]);
 
   return (
     <Reveal className={`event-card ev-${variant}`} delay={index * 0.12}>
@@ -58,7 +71,7 @@ export default function EventCard({ ev, wedding, variant, index }) {
           ) : (
             <span className="btn-ghost sm is-disabled" aria-disabled="true"><Navigation size={16} strokeWidth={1.4} /><span>Map soon</span></span>
           )}
-          <div className="cal-wrap">
+          <div className="cal-wrap" ref={calRef}>
             <button className="btn-ghost sm" onClick={() => setCalOpen((o) => !o)} disabled={!wedding.year} aria-expanded={calOpen}
               title={wedding.year ? 'Add to calendar' : 'Available once the year is announced'}>
               <CalendarPlus size={16} strokeWidth={1.4} /><span>Calendar</span>

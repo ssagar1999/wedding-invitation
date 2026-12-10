@@ -10,6 +10,7 @@ import InvitationCard from './components/InvitationCard.jsx';
 import PhotoArch from './components/PhotoArch.jsx';
 import Countdown from './components/Countdown.jsx';
 import EventCard from './components/EventCard.jsx';
+import LaganCard from './components/LaganCard.jsx';
 import Closing from './components/Closing.jsx';
 import Compliments from './components/Compliments.jsx';
 import MusicToggle from './components/MusicToggle.jsx';
@@ -67,6 +68,7 @@ export default function App() {
             <p className="eyebrow">The celebrations</p>
             <h3 className="section-title gold-text">Wedding Festivities</h3>
           </Reveal>
+          {wedding.lagan && <LaganCard lagan={wedding.lagan} wedding={wedding} />}
           <div className="event-grid">
             {wedding.events.map((ev, i) => (
               <EventCard key={ev.id} ev={ev} wedding={wedding} variant={ev.id === 'ring' ? 'ring' : 'wedding'} index={i} />

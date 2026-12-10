@@ -31,6 +31,29 @@ export const wedding = {
     dateLine: '15th & 16th February 2027',
   },
 
+  lagan: {
+    id: 'lagan',
+    month: 2,
+    day: 12,
+    title: 'Lagan',
+    tagline: 'With the blessings of elders, the auspicious beginning in Jaipur.',
+    schedule: [
+      { label: 'Day & Date', value: 'Friday, 12th February 2027' },
+      { label: 'Time', value: '6:00 PM' },
+      { label: 'Dinner', value: '8:00 PM onwards' },
+    ],
+    startTime: '18:00',
+    durationHours: 5,
+    host: 'Dr. Meenakshi Bhargava',
+    venue: 'Club house, Mangalam Aananda',
+    address: 'Hajyawala Colony, Rampura Road, Sanganer, Jaipur, Rajasthan',
+    mapsUrl: null,
+    rsvp: {
+      name: 'Adv. Hitanshu Bhargava',
+      phones: ['9462602111', '9549132777'],
+    },
+  },
+
   events: [
     {
       id: 'ring',
