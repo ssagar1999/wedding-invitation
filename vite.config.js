@@ -11,7 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
-        lagan: 'lagan.html',
+        // lagan: 'lagan.html',
       },
     },
   },
